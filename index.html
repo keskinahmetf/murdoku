@@ -24,7 +24,7 @@
   --muted:   #6A7580;
   --border:  #D0D8E0;
   --th:      52px;
-  --cs:      160px;
+  --cs:      164px;
 }
 html, body { width:100%; height:100%; font-family:'72',Arial,sans-serif; background:var(--bg); color:var(--txt); overflow:hidden; }
 
@@ -405,6 +405,110 @@ button { font-family:inherit; }
 .pw-btns { gap:12px; }
 .pw-btn { font-size:17px; font-weight:700; padding:15px 30px; border-radius:10px; }
 
+
+/* ============================================================  BRAND / ANONYMOUS MODE */
+.sap-logo { aspect-ratio:480/238; background:url(data:image/png;base64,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) no-repeat left center/contain; flex-shrink:0; }
+.cp-brand { display:flex; align-items:center; gap:12px; padding:14px 16px 12px; border-bottom:1px solid var(--border); flex-shrink:0; }
+.cp-brand-txt { flex:1; min-width:0; }
+.cp-game { font-size:19px; font-weight:800; color:var(--txt); line-height:1.15; }
+.cp-case { font-size:13px; color:var(--muted); }
+.cp-btn { height:42px; border-radius:10px; font-size:15px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px; touch-action:manipulation; }
+.cp-help { width:42px; background:#EBF4FF; color:var(--blue); border:1.5px solid rgba(0,112,242,.3); font-size:19px; }
+.cp-restart { padding:0 16px; background:#BB0000; color:#fff; border:none; }
+.cp-restart:active, .cp-help:active { transform:scale(.95); }
+.el { justify-content:center; }
+.el-btn { font-size:16px; padding:14px; }
+.idle-box { align-items:center; min-width:460px; text-align:center; }
+.idle-count { width:92px; height:92px; border-radius:50%; background:#EBF4FF; color:var(--blue); font-size:44px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+
+/* ---------- cover */
+#sc-start { cursor:pointer; background:radial-gradient(ellipse at 75% 40%, #123F7A 0%, #0A2550 45%, #071A3A 100%); color:#fff; }
+.cv { flex:1; display:flex; align-items:center; gap:40px; padding:40px 64px; position:relative; overflow:hidden; }
+.cv::before { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size:44px 44px; pointer-events:none; }
+.cv-left { flex:1.05; position:relative; z-index:1; }
+.cv-right { flex:1; position:relative; z-index:1; display:flex; justify-content:center; }
+.cv-brand { display:flex; align-items:center; gap:14px; margin-bottom:34px; font-size:15px; color:rgba(255,255,255,.75); font-weight:600; }
+.cv-eyebrow { font-size:14px; letter-spacing:2.5px; text-transform:uppercase; color:#7FD3F7; font-weight:700; margin-bottom:12px; }
+.cv-title { font-size:78px; line-height:.98; font-weight:800; letter-spacing:-1px; margin-bottom:14px; }
+.cv-case { display:inline-block; font-size:24px; font-weight:700; color:#0A2550; background:#FFD400; padding:6px 16px; border-radius:6px; margin-bottom:22px; transform:rotate(-1.5deg); }
+.cv-story { font-size:18px; line-height:1.6; color:rgba(255,255,255,.85); max-width:540px; margin-bottom:24px; }
+.cv-story b { color:#fff; }
+.cv-steps { display:flex; gap:10px; margin-bottom:30px; flex-wrap:wrap; }
+.cv-step { display:flex; align-items:center; gap:9px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:30px; padding:8px 16px 8px 8px; font-size:15px; font-weight:600; }
+.cv-step span { width:28px; height:28px; border-radius:50%; background:#00B1EB; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; }
+.cv-cta { display:inline-flex; align-items:center; gap:12px; background:#fff; color:var(--blue); border:none; border-radius:16px; padding:22px 38px; font-size:24px; font-weight:800; cursor:pointer; box-shadow:0 10px 30px rgba(0,0,0,.35); animation:ctaPulse 1.8s ease-in-out infinite; }
+@keyframes ctaPulse { 0%,100% { transform:scale(1); box-shadow:0 10px 30px rgba(0,0,0,.35), 0 0 0 0 rgba(255,255,255,.45); } 50% { transform:scale(1.035); box-shadow:0 10px 30px rgba(0,0,0,.35), 0 0 0 16px rgba(255,255,255,0); } }
+.cv-note { margin-top:14px; font-size:14px; color:rgba(255,255,255,.6); }
+.lineup { position:relative; width:540px; }
+.tape { position:absolute; left:-40px; right:-40px; top:-14px; z-index:3; background:#FFD400; color:#111; font-weight:800; font-size:15px; letter-spacing:2px; white-space:nowrap; overflow:hidden; padding:9px 0; transform:rotate(-4deg); box-shadow:0 6px 16px rgba(0,0,0,.35); text-align:center;
+         background-image:repeating-linear-gradient(-45deg, transparent 0 14px, rgba(0,0,0,.06) 14px 28px); }
+.lineup-board { position:relative; border-radius:18px; padding:58px 26px 30px; background:#2A3345;
+                 background-image:repeating-linear-gradient(0deg, rgba(255,255,255,.14) 0 2px, transparent 2px 40px); box-shadow:0 20px 50px rgba(0,0,0,.45); border:3px solid #3C475C; }
+.lineup-q { text-align:center; font-size:30px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:#fff; margin-bottom:20px; text-shadow:0 2px 0 rgba(0,0,0,.3); }
+.suspects { display:flex; justify-content:space-around; }
+.sus { position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; }
+.sus-av, .sus-av svg { width:128px; height:128px; border-radius:50%; }
+.sus-av { border:4px solid #fff; box-shadow:0 8px 20px rgba(0,0,0,.4); overflow:hidden; background:#fff; }
+.sus-plate { background:#111827; color:#fff; font-size:16px; font-weight:800; letter-spacing:2px; text-transform:uppercase; padding:6px 14px; border-radius:6px; border:2px solid #4B5568; }
+.sus-q { position:absolute; top:-8px; right:-6px; width:40px; height:40px; border-radius:50%; background:#BB0000; color:#fff; font-size:24px; font-weight:800; display:flex; align-items:center; justify-content:center; border:3px solid #fff; }
+.victim-card { position:relative; display:flex; align-items:center; gap:16px; margin:-18px 30px 0; background:#fff; color:var(--txt); border-radius:14px; padding:14px 18px; box-shadow:0 12px 30px rgba(0,0,0,.4); border-left:6px solid #BB0000; }
+.vc-av, .vc-av svg { width:64px; height:64px; border-radius:50%; flex-shrink:0; }
+.vc-av { overflow:hidden; }
+.vc-tag { display:inline-block; font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#fff; background:#BB0000; padding:2px 8px; border-radius:4px; }
+.vc-name { font-size:20px; font-weight:800; margin-top:3px; }
+.vc-sub { font-size:14px; color:var(--muted); }
+.magnifier { position:absolute; width:120px; height:120px; right:-46px; bottom:-56px; transform:rotate(8deg); filter:drop-shadow(0 8px 14px rgba(0,0,0,.4)); }
+
+
+/* ============================================================  GAME SCREEN REDESIGN */
+/* board side: dark "case room" matching the cover */
+.gp { background:radial-gradient(ellipse at 50% 35%, #123F7A 0%, #0A2550 55%, #071A3A 100%); position:relative; gap:16px; padding:14px 24px; }
+.gp::before { content:''; position:absolute; inset:0; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size:44px 44px; }
+.gw { position:relative; z-index:1; background:#fff; border-radius:20px; padding:12px 16px 16px 12px; box-shadow:0 24px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08); }
+.col-hdrs { padding-left:30px; margin-bottom:6px; }
+.col-hdr { font-size:13px; font-weight:800; color:#5B6B80; letter-spacing:.5px; text-transform:uppercase; }
+.row-lbl { font-size:13px; font-weight:800; color:#5B6B80; }
+.game-grid { border-radius:10px; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(0,0,0,.05); }
+.room-wm { opacity:.2; font-size:28px; letter-spacing:1px; }
+.gc-x-row, .gc-x-col { opacity:.38; width:26px; height:26px; font-size:13px; }
+.gc-av-wrap { box-shadow:0 6px 14px rgba(0,0,0,.25); }
+.gc:hover:not(.gc-blk) { filter:brightness(.95); }
+/* accuse bar */
+.accuse-row { position:relative; z-index:1; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); border-radius:16px; padding:8px 8px 8px 16px; gap:14px; min-height:64px; }
+.accuse-dots { display:flex; gap:6px; }
+.ad { width:34px; height:34px; border-radius:50%; overflow:hidden; opacity:.3; filter:grayscale(1); box-shadow:0 0 0 2px rgba(255,255,255,.25); transition:.2s; }
+.ad svg { width:34px; height:34px; display:block; }
+.ad.on { opacity:1; filter:none; box-shadow:0 0 0 2.5px #fff; }
+.accuse-hint { color:rgba(255,255,255,.8); font-size:15px; }
+.accuse-btn { background:#FFD400; color:#0A2550; font-weight:800; font-size:18px; border-radius:12px; padding:14px 30px; box-shadow:0 6px 18px rgba(0,0,0,.3); }
+.accuse-btn:hover:not(:disabled) { background:#FFE14D; }
+.accuse-btn:not(:disabled) { animation:ctaPulse 1.8s ease-in-out infinite; }
+.accuse-btn:disabled { background:rgba(255,255,255,.14); color:rgba(255,255,255,.5); box-shadow:none; opacity:1; }
+.mark-mode-bar, .select-mode-bar { border-radius:12px; }
+/* left panel */
+.cp { background:#F2F5F9; border-right:none; box-shadow:4px 0 24px rgba(0,0,0,.12); z-index:2; }
+.cp-brand { background:#fff; }
+.cp-hdr { background:#F2F5F9; border-bottom:none; padding:14px 16px 4px; }
+.cp-ttl { display:flex; align-items:center; gap:7px; color:#0A2550; font-size:14px; }
+.cp-ttl .ic { color:var(--blue); width:18px; height:18px; }
+.cp-desc { font-size:13px; }
+.cp-list { gap:10px; padding:10px 14px; }
+.cc { border:none; border-left:5px solid var(--pc, var(--border)); border-radius:12px; box-shadow:0 2px 8px rgba(15,35,70,.08); padding:12px 14px; }
+.cc:hover:not(.cc-done) { border-color:var(--pc); box-shadow:0 4px 16px rgba(15,35,70,.14); }
+.cc.cc-active { box-shadow:0 0 0 2.5px var(--pc), 0 6px 18px rgba(15,35,70,.16); }
+.cc-txt { border-top:none; padding-top:2px; }
+.cc-hdr { margin-bottom:6px; }
+.cc.cc-done { opacity:.55; padding:8px 14px; }
+.cc.cc-done .cc-hdr { margin-bottom:0; }
+.cc.cc-done .cc-txt { display:none; }
+.cc.cc-done .cc-done-lbl { color:#fff; background:var(--ok); border-radius:20px; padding:3px 10px; font-size:12px; }
+.cc.cc-done .cc-done-lbl::after { content:'Placed'; }
+.bench-area { background:#fff; border-top:none; box-shadow:0 -4px 16px rgba(15,35,70,.06); padding:10px 14px; }
+.bench-tile { border-radius:14px; background:#F7F9FC; }
+.bench-tile.selected { background:#EBF4FF; box-shadow:0 0 0 3px rgba(0,112,242,.45); }
+.quick-guide { margin:10px 14px 12px; background:#fff; border:1px solid rgba(0,112,242,.15); }
+
 /* ============================================================  SCREEN SCALING */
 #app { position:absolute; top:0; left:0; width:1280px; height:800px; --aw:1280px; --ah:800px; transform-origin:0 0; overflow:hidden; }
 
@@ -452,73 +556,44 @@ button { font-family:inherit; }
 <body>
 <div id="app">
 
-<!-- ============================================================  START -->
-<div id="sc-start" class="screen active">
-  <div class="body">
-    <div class="sl">
-      <div style="display:flex;align-items:center;gap:9px;margin-bottom:20px">
-        <div style="background:rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:13px;padding:3px 8px;border-radius:3px;letter-spacing:.6px">SAP</div>
-        <span style="color:rgba(255,255,255,.55);font-size:12.5px">Discover SAP &nbsp;·&nbsp; Solve the Mystery</span>
+<!-- ============================================================  START / COVER -->
+<div id="sc-start" class="screen active" onclick="startGame()">
+  <div class="cv">
+    <div class="cv-left">
+      <div class="cv-brand"><div class="sap-logo" style="height:46px"></div><span>Discover SAP</span></div>
+      <div class="cv-eyebrow">Case File #001 &nbsp;·&nbsp; Detective Logic Puzzle</div>
+      <h1 class="cv-title">Solve the<br>Mystery</h1>
+      <div class="cv-case">Case: Showroom Disaster</div>
+      <p class="cv-story">Minutes before the Discovery Showroom tour, the demo laptop goes dark. Someone sabotaged it.
+        Read the witness clues, place everyone on the floor plan and find out <b>who was alone with the laptop</b>.</p>
+      <div class="cv-steps">
+        <div class="cv-step"><span>1</span>Read the clues</div>
+        <div class="cv-step"><span>2</span>Place the suspects</div>
+        <div class="cv-step"><span>3</span>Catch the saboteur</div>
       </div>
-      <div class="sl-eyebrow">Case File #001</div>
-      <div class="sl-title">Case: Showroom<br>Disaster</div>
-      <div class="sl-diff"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#FFD54F"><path fill="currentColor" d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg> Easy &nbsp;·&nbsp; 4 × 4 Grid</div>
-      <div class="sl-story">
-        Just before the Discovery Showroom tour begins, the main demo laptop goes dark.
-        Someone sabotaged it. Using witness statements, find out who was alone with the
-        victim — the laptop.
-      </div>
-
-      <!-- How to Play collapsible -->
-      <details class="htp" open>
-        <summary>How to Play <span class="htp-arrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
-        <div class="htp-body">
-          <div class="htp-row"><span class="htp-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><span>Find the culprit — who was alone with the Laptop in the Demo Room?</span></div>
-          <div class="htp-row"><span class="htp-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/></svg></span><span>Click clues → letters appear on matching cells.</span></div>
-          <div class="htp-row"><span class="htp-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/></svg></span><span>Drag suspects onto cells — one per row &amp; column.</span></div>
-          <div class="htp-row"><span class="htp-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M3 7h18"/><path d="m6 7-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><span>Click "Accuse" when all are placed.</span></div>
-        </div>
-      </details>
-
-      <button class="sl-btn" onclick="goToNameScreen()">Start Investigating &nbsp;→</button>
+      <button class="cv-cta" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Tap to Start Investigating</button>
     </div>
-
-    <div class="sr">
-      <div class="sr-lbl">Building Floor Plan</div>
-      <svg viewBox="0 0 284 284"
-           style="width:min(calc(var(--aw) * 0.5 - 80px), calc(var(--ah) - 180px));height:auto;filter:drop-shadow(0 6px 20px rgba(0,0,0,.15));border-radius:6px;display:block">
-        <rect x="1"   y="1"   width="138" height="138" fill="#EBF4FF"/>
-        <rect x="145" y="1"   width="138" height="138" fill="#E8F5E9"/>
-        <rect x="1"   y="145" width="138" height="138" fill="#FFF8E1"/>
-        <rect x="145" y="145" width="138" height="138" fill="#F0EEFF"/>
-        <line x1="141.5" y1="0"   x2="141.5" y2="284" stroke="#1C2B33" stroke-width="5"/>
-        <line x1="0"     y1="141.5" x2="284" y2="141.5" stroke="#1C2B33" stroke-width="5"/>
-        <line x1="70"  y1="1"   x2="70"  y2="139" stroke="rgba(0,0,0,.09)" stroke-width="1"/>
-        <line x1="1"   y1="70"  x2="139" y2="70"  stroke="rgba(0,0,0,.09)" stroke-width="1"/>
-        <line x1="214" y1="1"   x2="214" y2="139" stroke="rgba(0,0,0,.09)" stroke-width="1"/>
-        <line x1="145" y1="70"  x2="283" y2="70"  stroke="rgba(0,0,0,.09)" stroke-width="1"/>
-        <line x1="70"  y1="145" x2="70"  y2="283" stroke="rgba(0,0,0,.09)" stroke-width="1"/>
-        <line x1="1"   y1="214" x2="139" y2="214" stroke="rgba(0,0,0,.09)" stroke-width="1"/>
-        <line x1="214" y1="145" x2="214" y2="283" stroke="rgba(0,0,0,.09)" stroke-width="1"/>
-        <line x1="145" y1="214" x2="283" y2="214" stroke="rgba(0,0,0,.09)" stroke-width="1"/>
-        <text x="70"  y="108" text-anchor="middle" fill="#0057CC" font-size="16" font-family="Arial" font-weight="700">Lobby</text>
-        <text x="214" y="101" text-anchor="middle" fill="#107E3E" font-size="14" font-family="Arial" font-weight="700">Demo</text>
-        <text x="214" y="118" text-anchor="middle" fill="#107E3E" font-size="14" font-family="Arial" font-weight="700">Room</text>
-        <text x="70"  y="176" text-anchor="middle" fill="#C87A00" font-size="16" font-family="Arial" font-weight="700">Kitchen</text>
-        <text x="214" y="243" text-anchor="middle" fill="#6B46C1" font-size="14" font-family="Arial" font-weight="700">Server</text>
-        <text x="214" y="260" text-anchor="middle" fill="#6B46C1" font-size="14" font-family="Arial" font-weight="700">Room</text>
-        <rect x="10"  y="10"  width="50" height="50" rx="5" fill="rgba(0,0,0,.07)"/>
-        <svg x="21" y="12" width="28" height="28" viewBox="0 0 64 64"><rect x="5" y="7" width="54" height="38" rx="4" fill="#2B2F36"/><rect x="8" y="10" width="48" height="28" rx="1.5" fill="#0F141B"/><path d="M8 10h22L18 38H8z" fill="#fff" opacity=".08"/><path d="M5 37h54v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="#D5DAE1"/><circle cx="32" cy="41" r="1.3" fill="#9AA1AB"/><path d="M27 45h10l2.5 9.5h-15z" fill="#B7BDC6"/><rect x="19" y="53.5" width="26" height="4.5" rx="2.2" fill="#9EA5AF"/></svg>
-        <text x="35"  y="51"  text-anchor="middle" fill="#8A8A8A" font-size="9" font-family="Arial">Desk</text>
-        <rect x="154" y="154" width="50" height="50" rx="5" fill="rgba(0,0,0,.07)"/>
-        <svg x="165" y="157" width="28" height="28" viewBox="0 0 64 64"><rect x="13" y="4" width="38" height="57" rx="3.5" fill="#6B7380"/><rect x="45" y="5.5" width="4.5" height="54" fill="#000" opacity=".14"/><rect x="17" y="8" width="26" height="23" rx="2" fill="#9AA3AF"/><rect x="17" y="34" width="26" height="23" rx="2" fill="#9AA3AF"/><rect x="17" y="8" width="26" height="3" rx="1.5" fill="#fff" opacity=".28"/><rect x="17" y="34" width="26" height="3" rx="1.5" fill="#fff" opacity=".28"/><rect x="26" y="13" width="8" height="3.5" rx=".6" fill="#F4F5F7"/><rect x="26" y="39" width="8" height="3.5" rx=".6" fill="#F4F5F7"/><rect x="23.5" y="19" width="13" height="4.5" rx="2.2" fill="#E6E9ED" stroke="#5B6370" stroke-width="1"/><rect x="23.5" y="45" width="13" height="4.5" rx="2.2" fill="#E6E9ED" stroke="#5B6370" stroke-width="1"/></svg>
-        <text x="179" y="195" text-anchor="middle" fill="#8A8A8A" font-size="9" font-family="Arial">Rack</text>
-        <rect x="79"  y="223" width="50" height="50" rx="5" fill="rgba(0,0,0,.07)"/>
-        <svg x="90" y="226" width="28" height="28" viewBox="0 0 64 64"><path d="M32 45C32 34 30 24 25 11" stroke="#2E7D32" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M31.5 33C36 27 42 23.5 48.5 21.5" stroke="#2E7D32" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M30.5 37L22.5 34" stroke="#2E7D32" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="24" cy="11" rx="5" ry="8.5" transform="rotate(-22 24 11)" fill="#4CAF50"/><ellipse cx="20.5" cy="23.5" rx="4.6" ry="8.2" transform="rotate(-62 20.5 23.5)" fill="#43A047"/><ellipse cx="35.5" cy="19.5" rx="4.6" ry="8.2" transform="rotate(32 35.5 19.5)" fill="#66BB6A"/><ellipse cx="50" cy="19.5" rx="4.6" ry="7.8" transform="rotate(62 50 19.5)" fill="#4CAF50"/><ellipse cx="41.5" cy="31" rx="4.2" ry="7.4" transform="rotate(112 41.5 31)" fill="#388E3C"/><ellipse cx="19.5" cy="33.5" rx="4.2" ry="7.4" transform="rotate(-100 19.5 33.5)" fill="#66BB6A"/><path d="M20.5 45h23l-3.5 16h-16z" fill="#C8693A"/><path d="M24 61l-1-5h18l-1 5z" fill="#000" opacity=".12"/><rect x="18" y="42" width="28" height="6.5" rx="2.2" fill="#DE8150"/></svg>
-        <text x="104" y="264" text-anchor="middle" fill="#8A8A8A" font-size="9" font-family="Arial">Plant</text>
-        <rect x=".5" y=".5" width="283" height="283" fill="none" stroke="#1C2B33" stroke-width="3" rx="4"/>
-      </svg>
-      <div class="sr-hint">Place each suspect in a unique row and column.<br>Find who was alone with the Laptop.</div>
+    <div class="cv-right">
+      <div class="lineup">
+        <div class="tape">CASE OPEN &nbsp;·&nbsp; DO NOT CROSS &nbsp;·&nbsp; CASE OPEN &nbsp;·&nbsp; DO NOT CROSS &nbsp;·&nbsp; CASE OPEN &nbsp;·&nbsp; DO NOT CROSS</div>
+        <div class="lineup-board">
+          <div class="lineup-q">Who did it?</div>
+          <div class="suspects">
+            <div class="sus"><div class="sus-av" data-av="bastian"></div><div class="sus-plate">Bastian</div><div class="sus-q">?</div></div>
+            <div class="sus"><div class="sus-av" data-av="sophie"></div><div class="sus-plate">Sophie</div><div class="sus-q">?</div></div>
+            <div class="sus"><div class="sus-av" data-av="ebru"></div><div class="sus-plate">Ebru</div><div class="sus-q">?</div></div>
+          </div>
+        </div>
+        <div class="victim-card">
+          <div class="vc-av" data-av="laptop"></div>
+          <div>
+            <div class="vc-tag">Victim</div>
+            <div class="vc-name">The Demo Laptop</div>
+            <div class="vc-sub">Went dark 3 minutes before the showroom tour</div>
+          </div>
+        </div>
+        <svg class="magnifier" viewBox="0 0 100 100"><circle cx="40" cy="40" r="27" fill="rgba(255,255,255,.18)" stroke="#E8EEF7" stroke-width="9"/><circle cx="40" cy="40" r="27" fill="none" stroke="#9AA9BD" stroke-width="2"/><path d="M60 60 L88 88" stroke="#5B3A1E" stroke-width="13" stroke-linecap="round"/><path d="M30 26 A16 16 0 0 1 48 22" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></svg>
+      </div>
     </div>
   </div>
 </div>
@@ -526,29 +601,17 @@ button { font-family:inherit; }
 
 <!-- ============================================================  GAME -->
 <div id="sc-game" class="screen">
-  <div class="tb">
-    <div class="sap-badge">SAP</div>
-    <div class="tb-sep"></div>
-    <div>
-      <div class="tb-title">Solve the Mystery</div>
-      <div class="tb-sub">Case: Showroom Disaster</div>
-    </div>
-    <div class="tb-tabs">
-      <button class="tb-tab on" id="tab-puzzle" onclick="switchTab('puzzle')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Puzzle</button>
-      <button class="tb-tab"    id="tab-lb"     onclick="switchTab('lb')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Leaderboard</button>
-    </div>
-    <div class="tb-spacer"></div>
-    <div class="tb-stat"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg> <b id="timerEl">0:00</b></div>
-    <div class="tb-stat" style="margin-left:14px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg> <b id="clueEl">0</b> Notes</div>
-    <button class="tb-help" onclick="openHelp()" title="How to Play">?</button>
-    <button onclick="confirmRestart()" title="Restart Game" style="margin-left:10px;background:#BB0000;border:none;border-radius:8px;padding:8px 18px;font:700 13px/1 inherit;cursor:pointer;color:white;transition:.15s;letter-spacing:.3px;display:inline-flex;align-items:center;gap:6px"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Restart</button>
-  </div>
-
   <div class="body">
     <!-- Clue + Bench Panel -->
     <div class="cp">
+      <div class="cp-brand">
+        <div class="sap-logo" style="height:34px"></div>
+        <div class="cp-brand-txt"><div class="cp-game">Solve the Mystery</div><div class="cp-case">Case: Showroom Disaster</div></div>
+        <button class="cp-btn cp-help" onclick="openHelp()" title="How to Play">?</button>
+        <button class="cp-btn cp-restart" onclick="confirmRestart()" title="Restart Game"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Restart</button>
+      </div>
       <div class="cp-hdr">
-        <div class="cp-ttl">Evidence Board</div>
+        <div class="cp-ttl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4"/></svg> Evidence Board</div>
         <div class="cp-desc">Click card → Note mode → click cells yourself</div>
       </div>
       <div class="cp-list" id="clueList"></div>
@@ -608,6 +671,7 @@ button { font-family:inherit; }
         <span id="selectModeTxt">Select a cell to place</span>
         <button class="mmb-cancel" onclick="cancelSelection()" title="Cancel selection"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
+        <div class="accuse-dots" id="accuseDots"></div>
         <div class="accuse-hint" id="accuseHint">Place all 4 figures first</div>
         <button class="accuse-btn" id="accuseBtn" disabled onclick="submitSolution()">Accuse &nbsp;→</button>
       </div>
@@ -618,24 +682,16 @@ button { font-family:inherit; }
 
 <!-- ============================================================  END -->
 <div id="sc-end" class="screen">
-  <div class="tb">
-    <div class="sap-badge">SAP</div>
-    <div class="tb-sep"></div>
-    <div class="tb-title">Solve the Mystery &nbsp;·&nbsp; Case Closed</div>
-  </div>
   <div class="body">
     <div class="el">
+      <div class="sap-logo" style="height:40px;margin-bottom:34px;align-self:flex-start"></div>
       <div class="el-icon"  id="endIcon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
       <div class="el-title" id="endTitle">Case Solved!</div>
       <div class="el-sub"   id="endSub">Excellent detective work.</div>
-      <div class="score-box">
-        <div class="score-lbl">Final Score</div>
-        <div class="score-val" id="endScore">—</div>
-      </div>
       <div class="el-stats" id="endStats"></div>
       <div class="el-btns">
-        <button class="el-btn"         onclick="goLB('end')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Leaderboard</button>
-        <button class="el-btn primary" onclick="resetGame()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Play Again</button>
+        <button class="el-btn" onclick="goHome()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg> Back to Start</button>
+        <button class="el-btn primary" onclick="startGame()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Play Again</button>
       </div>
     </div>
     <div class="er">
@@ -652,27 +708,6 @@ button { font-family:inherit; }
       <div class="reveal-flavor fade-up" id="revFlavor" style="animation-delay:.12s">
         "I was just checking the cable connections," Ebru insisted. But the logs told a different story.
       </div>
-    </div>
-  </div>
-</div>
-
-
-<!-- ============================================================  LEADERBOARD -->
-<div id="sc-lb" class="screen">
-  <div class="tb">
-    <div class="sap-badge">SAP</div>
-    <div class="tb-sep"></div>
-    <div class="tb-title">Solve the Mystery &nbsp;·&nbsp; Hall of Detectives</div>
-  </div>
-  <div class="body">
-    <div class="lb-inner">
-      <div class="lb-top">
-        <button class="lb-back" onclick="lbBack()">← Back</button>
-        <div class="lb-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Leaderboard</div>
-      </div>
-      <div class="lb-sub">Case: Showroom Disaster</div>
-      <div class="lb-tbl" id="lbTable"></div>
-      <div style="margin-top:16px;text-align:center"><button onclick="openPwModal()" style="background:none;border:1.5px solid var(--border);border-radius:8px;padding:9px 20px;font:600 13px/1 inherit;cursor:pointer;color:var(--muted)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Clear Leaderboard</button></div>
     </div>
   </div>
 </div>
@@ -759,41 +794,6 @@ button { font-family:inherit; }
 
 
 
-<!-- ============================================================  NAME ENTRY -->
-<div id="sc-name" class="screen">
-  <div class="ns-wrap">
-    <div class="ns-top">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:clamp(10px,calc(var(--ah) * 0.02),20px)">
-        <div class="sap-badge" style="background:rgba(255,255,255,.18);color:#fff">SAP</div>
-        <span style="color:rgba(255,255,255,.65);font-size:clamp(13px,calc(var(--aw) * 0.014),17px)">Solve the Mystery</span>
-        <button onclick="show('sc-start')" style="margin-left:auto;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:7px;color:#fff;font-weight:600;font-size:clamp(12px,calc(var(--aw) * 0.012),15px);padding:7px 16px;cursor:pointer">← Back</button>
-      </div>
-      <div class="ns-title">Who Are You, Detective?</div>
-      <div class="ns-sub">Enter a unique name to join the investigation &amp; appear on the leaderboard</div>
-    </div>
-    <div class="ns-display" id="nsDisplay">
-      <span id="nsText"></span><span class="ns-cursor" id="nsCursor">|</span>
-    </div>
-    <div class="ns-error" id="nsError"></div>
-    <div class="ns-keyboard" id="nsKeyboard"></div>
-  </div>
-</div>
-
-<!-- ============================================================  PW MODAL -->
-<div id="pwModal" class="pw-overlay" style="display:none">
-  <div class="pw-box">
-    <div class="pw-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Admin Access</div>
-    <div class="pw-sub">Password required to clear the leaderboard</div>
-    <input id="pwInput" class="pw-input" type="password" placeholder="Tap the keys below…" autocomplete="off" readonly inputmode="none">
-    <div class="pw-err" id="pwErr"></div>
-    <div class="pw-kb" id="pwKeyboard"></div>
-    <div class="pw-btns">
-      <button class="pw-btn" onclick="closePwModal()">Cancel</button>
-      <button class="pw-btn pw-btn-ok" onclick="submitPw()">Confirm</button>
-    </div>
-  </div>
-</div>
-
 <!-- ============================================================  RESTART CONFIRM -->
 <div id="rsModal" class="pw-overlay" style="display:none">
   <div class="pw-box" style="min-width:440px">
@@ -803,6 +803,16 @@ button { font-family:inherit; }
       <button class="pw-btn" onclick="closeRestart()">Cancel</button>
       <button class="pw-btn pw-btn-ok" onclick="doRestart()">Restart</button>
     </div>
+  </div>
+</div>
+
+<!-- ============================================================  IDLE WARNING -->
+<div id="idleModal" class="pw-overlay" style="display:none" onclick="idleContinue()">
+  <div class="pw-box idle-box">
+    <div class="idle-count" id="idleCount">10</div>
+    <div class="pw-title" style="justify-content:center">Still there, detective?</div>
+    <div class="pw-sub" style="text-align:center">The game returns to the start screen soon.</div>
+    <button class="pw-btn pw-btn-ok" style="background:var(--blue);border-color:var(--blue);margin-top:6px" type="button">Tap to keep playing</button>
   </div>
 </div>
 
@@ -953,7 +963,7 @@ AV.ebru = `<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
 /* ================================================================
    CONSTANTS
    ================================================================ */
-const CS = 160; // cell size px — must match --cs
+const CS = 164; // cell size px — must match --cs
 
 const ROOMS = {
   lobby:   { bg:'#EBF4FF', color:'#0057CC', name:'Lobby'       },
@@ -1372,7 +1382,7 @@ function closeTutorial() {
 /* ================================================================
    SCREENS
    ================================================================ */
-const SCREENS = ['sc-start','sc-name','sc-game','sc-end','sc-lb'];
+const SCREENS = ['sc-start','sc-game','sc-end'];
 function show(id) {
   SCREENS.forEach(s => { const el=$(s); if(el){ el.classList.remove('active'); el.style.display=''; } });
   const target=$(id);
@@ -1393,10 +1403,6 @@ function _startGame_unused() {
   renderBench();
   renderGrid();
   updateAccuse();
-  $('timerEl').textContent = '0:00';
-  $('clueEl').textContent  = '0';
-  $('tab-puzzle').classList.add('on');
-  $('tab-lb').classList.remove('on');
   show('sc-game');
   showTutorial();
 }
@@ -1407,7 +1413,7 @@ function _startGame_unused() {
 function startTimer() {
   if (G.running) return;
   G.running = true;
-  G.tid = setInterval(() => { G.tick++; $('timerEl').textContent = fmt(G.tick); }, 1000);
+  // no visible timer in anonymous mode
 }
 function stopTimer() { clearInterval(G.tid); G.tid=null; G.running=false; }
 
@@ -1425,6 +1431,7 @@ function renderClues() {
     if (done)   cls += ' cc-done';
     else if (active) cls += ' cc-active';
     card.className = cls;
+    card.style.setProperty('--pc', p.color);
 
     // Active state: person-color border + subtle bg tint
     if (active) {
@@ -1466,7 +1473,7 @@ function renderClues() {
   let totalMarks = 0;
 
   Object.values(G.marks).forEach(s => totalMarks += s.size);
-  $('clueEl').textContent = totalMarks;
+
 }
 
 // Returns row/col blocking person for cell (r,c) — for X-mark display
@@ -1825,6 +1832,8 @@ document.addEventListener('keydown', e => {
    ================================================================ */
 function updateAccuse() {
   const n=countPlaced(), tot=PEOPLE.length, bad=getConflicts();
+  const dots=$('accuseDots');
+  if (dots) dots.innerHTML = PEOPLE.map(pp => `<span class="ad${posOf(pp.id)?' on':''}" style="--pc:${pp.color}" title="${pp.name}">${AV[pp.id]}</span>`).join('');
   const btn=$('accuseBtn'), hint=$('accuseHint');
   if (n<tot) {
     btn.disabled=true;
@@ -1860,9 +1869,9 @@ function submitSolution() {
   }
 
   if (!failMsg) {
-    stopTimer(); G.done=true; saveScore(); showEndScreen();
+    stopTimer(); G.done=true; showEndScreen();
   } else {
-    G.wrong++; G.tick+=5; $('timerEl').textContent=fmt(G.tick);
+    G.wrong++;
     const ge=$('gameGrid');
     ge.classList.remove('shaking'); void ge.offsetWidth;
     ge.classList.add('shaking');
@@ -1894,10 +1903,8 @@ function showEndScreen() {
   const s = calcScore();
   $('endIcon').innerHTML    = ic('checkcircle');
   $('endTitle').textContent = 'Case Solved!';
-  $('endSub').textContent   = `Well done, Detective ${G.name}!`;
-  $('endScore').textContent = s;
+  $('endSub').textContent   = 'Excellent detective work!';
   $('endStats').innerHTML = `
-    <div class="el-stat"><span>${ic('clock')}</span><span class="el-stat-lbl">Time</span><span class="el-stat-val">${fmt(G.tick)}</span></div>
     <div class="el-stat"><span>${ic('pencil')}</span><span class="el-stat-lbl">Notes placed</span><span class="el-stat-val">${Object.values(G.marks).reduce((s,m)=>s+m.size,0)}</span></div>
     <div class="el-stat"><span>${ic('xcircle')}</span><span class="el-stat-lbl">Wrong attempts</span><span class="el-stat-val">${G.wrong}</span></div>`;
 
@@ -1917,53 +1924,6 @@ function showEndScreen() {
 }
 
 /* ================================================================
-   LEADERBOARD
-   ================================================================ */
-const LB_KEY = 'murdoku_lb_v2';
-
-function getLeaderboard() {
-  try { return JSON.parse(localStorage.getItem(LB_KEY)) || []; }
-  catch(e) { return []; }
-}
-
-function saveScore() {
-  try {
-    const lb = JSON.parse(localStorage.getItem(LB_KEY)||'[]');
-    lb.push({ name:G.name, time:G.tick, score:calcScore(), date:new Date().toLocaleDateString() });
-    lb.sort((a,b)=>b.score-a.score); lb.splice(30);
-    localStorage.setItem(LB_KEY,JSON.stringify(lb));
-  } catch(e){}
-}
-
-function renderLB() {
-  const tbl=$('lbTable'); let lb=[];
-  try { lb=JSON.parse(localStorage.getItem(LB_KEY)||'[]'); } catch(e){}
-  const myScore = G.done ? calcScore() : -1;
-  const medal = i => i<3 ? `<span class="medal" style="background:${['#F2B705','#A7B1BC','#C07A3E'][i]}">${i+1}</span>` : i+1;
-  if (!lb.length) { tbl.innerHTML='<div class="lb-empty">No scores yet — be the first detective!</div>'; return; }
-  tbl.innerHTML =
-    `<div class="lb-row lb-hdr"><div>#</div><div>Detective</div><div>Time</div><div>Score</div></div>` +
-    lb.map((e,i) => `
-      <div class="lb-row${e.name===G.name&&e.score===myScore?' lb-me':''}">
-        <div class="lb-rank">${medal(i)}</div>
-        <div class="lb-name">${esc(e.name)}</div>
-        <div class="lb-time">${fmt(e.time)}</div>
-        <div class="lb-score">${e.score}</div>
-      </div>`).join('');
-}
-
-function goLB(from) { G.prevScreen=from; renderLB(); show('sc-lb'); }
-function lbBack() {
-  if (G.prevScreen==='end') show('sc-end');
-  else if (G.prevScreen==='game') { $('tab-puzzle').classList.add('on'); $('tab-lb').classList.remove('on'); show('sc-game'); }
-  else show('sc-start');
-}
-function switchTab(tab) {
-  if (tab==='puzzle') { $('tab-puzzle').classList.add('on'); $('tab-lb').classList.remove('on'); show('sc-game'); }
-  else { $('tab-puzzle').classList.remove('on'); $('tab-lb').classList.add('on'); G.prevScreen='game'; renderLB(); show('sc-lb'); }
-}
-
-/* ================================================================
    HELP MODAL
    ================================================================ */
 function openHelp()  { $('helpModal').classList.add('open'); }
@@ -1973,7 +1933,7 @@ $('helpModal').addEventListener('click', e => { if (e.target === $('helpModal'))
 /* ================================================================
    RESET
    ================================================================ */
-function resetGame() { stopTimer(); show('sc-start'); }
+function resetGame() { goHome(); }
 function confirmRestart() { $('rsModal').style.display='flex'; }
 function closeRestart()   { $('rsModal').style.display='none'; }
 function doRestart() {
@@ -1993,176 +1953,50 @@ function _unused_confirm() {
 // Physical keyboard on name screen handled in keydown listener below
 
 /* ============================================================
-   NAME SCREEN + VIRTUAL KEYBOARD
+   COVER SCREEN
    ============================================================ */
-let nameBuffer = '';
-
-function goToNameScreen() {
-  nameBuffer = '';
-  // Explicitly hide all screens, show name screen
-  document.querySelectorAll('.screen').forEach(el => {
-    el.classList.remove('active');
-    el.style.display = 'none';
-  });
-  const ns = document.getElementById('sc-name');
-  ns.style.display = 'flex';
-  ns.classList.add('active');
-  // Safe DOM updates
-  const nt = document.getElementById('nsText');
-  if (nt) nt.textContent = '';
-  const ne = document.getElementById('nsError');
-  if (ne) ne.textContent = '';
-  setTimeout(initKeyboard, 80);
-}
-
-function initKeyboard() {
-  const rows = [
-    ['Q','W','E','R','T','Y','U','I','O','P'],
-    ['A','S','D','F','G','H','J','K','L'],
-    ['Z','X','C','V','B','N','M','⌫']
-  ];
-  const kb = $('nsKeyboard'); kb.innerHTML='';
-  rows.forEach(row => {
-    const r = document.createElement('div'); r.className='kb-row';
-    row.forEach(k => {
-      const b = document.createElement('button');
-      b.className = 'kb-key' + (k==='⌫'?' kb-back':'');
-      if (k==='⌫') b.innerHTML = ic('backspace'); else b.textContent = k;
-      b.addEventListener('pointerdown', e=>{ e.preventDefault(); handleKey(k); });
-      r.appendChild(b);
-    });
-    kb.appendChild(r);
-  });
-  // Space + Go row
-  const last = document.createElement('div'); last.className='kb-row';
-  const sp = document.createElement('button');
-  sp.className='kb-key kb-space'; sp.textContent='SPACE';
-  sp.addEventListener('pointerdown', e=>{ e.preventDefault(); handleKey(' '); });
-  last.appendChild(sp);
-  const go = document.createElement('button');
-  go.className='kb-key kb-go'; go.textContent='Confirm Name →';
-  go.addEventListener('pointerdown', e=>{ e.preventDefault(); confirmName(); });
-  last.appendChild(go);
-  kb.appendChild(last);
-}
-
-function handleKey(k) {
-  if (k==='⌫') { nameBuffer=nameBuffer.slice(0,-1); }
-  else if (k===' ') { if(nameBuffer.length<22) nameBuffer+=' '; }
-  else { if(nameBuffer.length<22) nameBuffer+=k; }
-  updateNameDisplay();
-}
-
-function updateNameDisplay() {
-  $('nsText').textContent = nameBuffer;
-  $('nsError').textContent = '';
-}
-
-function confirmName() {
-  try {
-    const name = nameBuffer.trim();
-    if (!name) { $('nsError').innerHTML=ic('alert')+' Please enter your name first.'; return; }
-    const lb = getLeaderboard();
-    if (lb.some(e=>e.name.toLowerCase()===name.toLowerCase())) {
-      $('nsError').textContent=`"${name}" is already taken — choose a different name.`;
-      return;
-    }
-    G.name = name;
-    _launchGame();
-  } catch(err) {
-    $('nsError').textContent = 'Error: ' + err.message;
-  }
-}
+document.querySelectorAll('[data-av]').forEach(el => { el.innerHTML = AV[el.dataset.av]; });
 
 function _launchGame() {
-  const savedName = G.name || 'Detective';
   G = freshState();
-  G.name = savedName;
+  closePicker(); hideIdle();
   renderClues();
   renderBench();
   renderGrid();
   updateAccuse();
-  $('timerEl').textContent = '0:00';
-  $('clueEl').textContent  = '0';
-  $('tab-puzzle').classList.add('on');
-  $('tab-lb').classList.remove('on');
-  // Show game screen directly
-  document.querySelectorAll('.screen').forEach(el => {
-    el.classList.remove('active'); el.style.display = 'none';
-  });
-  const sg = document.getElementById('sc-game');
-  sg.style.display = 'flex'; sg.classList.add('active');
-  // Tutorial: defer to avoid any vis() crash blocking screen change
+  updateMarkModeBar();
+  updateSelectBar();
+  show('sc-game');
   setTimeout(() => { try { showTutorial(); } catch(e) { console.warn('tut err', e); } }, 50);
 }
 
-// Physical keyboard support on name screen
-document.addEventListener('keydown', e => {
-  if (!$('sc-name').classList.contains('active')) return;
-  if (e.key==='Backspace') handleKey('⌫');
-  else if (e.key==='Enter') confirmName();
-  else if (e.key===' ') { e.preventDefault(); handleKey(' '); }
-  else if (/^[a-zA-Z0-9]$/.test(e.key)) handleKey(e.key.toUpperCase());
-});
+function goHome() {
+  closeRestart(); closePicker(); closeHelp(); hideIdle();
+  $('tut-overlay').classList.add('hidden');
+  stopTimer();
+  G = freshState();
+  show('sc-start');
+}
 
 /* ============================================================
-   LEADERBOARD PASSWORD PROTECTION
+   IDLE RESET — back to the cover if nobody touches the screen
    ============================================================ */
-const LB_PW = 'DISCOVER2026';
-
-function pwIsOpen() { return $('pwModal').style.display === 'flex'; }
-function buildPwKeyboard() {
-  const rows = [
-    ['1','2','3','4','5','6','7','8','9','0'],
-    ['Q','W','E','R','T','Y','U','I','O','P'],
-    ['A','S','D','F','G','H','J','K','L'],
-    ['Z','X','C','V','B','N','M','⌫']
-  ];
-  const kb = $('pwKeyboard'); kb.innerHTML = '';
-  rows.forEach(row => {
-    const r = document.createElement('div'); r.className = 'pw-kb-row';
-    row.forEach(k => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'pw-key' + (k==='⌫' ? ' pw-key-back' : '');
-      if (k==='⌫') b.innerHTML = ic('backspace'); else b.textContent = k;
-      b.addEventListener('pointerdown', e => { e.preventDefault(); pwKey(k); });
-      r.appendChild(b);
-    });
-    kb.appendChild(r);
-  });
-}
-function pwKey(k) {
-  const inp = $('pwInput');
-  if (k==='⌫') inp.value = inp.value.slice(0,-1);
-  else if (inp.value.length < 24) inp.value += k;
-  $('pwErr').textContent = '';
-}
-function openPwModal() {
-  $('pwInput').value=''; $('pwErr').textContent='';
-  buildPwKeyboard();
-  $('pwModal').style.display='flex';
-}
-function closePwModal() { $('pwModal').style.display='none'; }
-// physical keyboard still works while the password box is open
-document.addEventListener('keydown', e => {
-  if (!pwIsOpen()) return;
-  if (e.key==='Enter') { e.preventDefault(); submitPw(); }
-  else if (e.key==='Escape') closePwModal();
-  else if (e.key==='Backspace') { e.preventDefault(); pwKey('⌫'); }
-  else if (/^[a-zA-Z0-9]$/.test(e.key)) pwKey(e.key.toUpperCase());
-});
-function submitPw() {
-  if ($('pwInput').value.toUpperCase()===LB_PW) {
-    localStorage.removeItem(LB_KEY);
-    closePwModal();
-    renderLB();
-    showToast(ic('checkcircle')+' Leaderboard cleared');
-  } else {
-    $('pwErr').textContent='Wrong password.';
-    $('pwInput').value='';
+const IDLE_WARN_AFTER = 50;   // seconds without a touch before the warning
+const IDLE_COUNTDOWN  = 10;   // seconds shown in the warning before reset
+let idleSecs = 0, idleWarned = false;
+function hideIdle() { $('idleModal').style.display = 'none'; idleWarned = false; }
+function idleContinue() { idleSecs = 0; hideIdle(); }
+['pointerdown','touchstart','keydown','wheel'].forEach(ev =>
+  document.addEventListener(ev, () => { idleSecs = 0; if (idleWarned) hideIdle(); }, { capture:true, passive:true }));
+setInterval(() => {
+  if ($('sc-start').classList.contains('active')) { idleSecs = 0; return; }
+  idleSecs++;
+  if (idleSecs >= IDLE_WARN_AFTER + IDLE_COUNTDOWN) { goHome(); return; }
+  if (idleSecs >= IDLE_WARN_AFTER) {
+    if (!idleWarned) { idleWarned = true; $('idleModal').style.display = 'flex'; }
+    $('idleCount').textContent = IDLE_WARN_AFTER + IDLE_COUNTDOWN - idleSecs;
   }
-}
+}, 1000);
 
 </script>
 </body>
