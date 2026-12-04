@@ -509,6 +509,35 @@ button { font-family:inherit; }
 .bench-tile.selected { background:#EBF4FF; box-shadow:0 0 0 3px rgba(0,112,242,.45); }
 .quick-guide { margin:10px 14px 12px; background:#fff; border:1px solid rgba(0,112,242,.15); }
 
+
+/* ============================================================  NAMES + LEADERBOARD (kiosk style) */
+#sc-name, #sc-lb { background:radial-gradient(ellipse at 50% 30%, #123F7A 0%, #0A2550 50%, #071A3A 100%); color:#fff; }
+.cv-lb { position:absolute; top:34px; right:44px; z-index:3; display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.12); color:#fff;
+         border:1.5px solid rgba(255,255,255,.3); border-radius:12px; padding:12px 20px; font-size:17px; font-weight:700; cursor:pointer; }
+.cv-lb:active { transform:scale(.96); }
+.timer-chip { display:inline-flex; align-items:center; gap:6px; color:#fff; font-size:17px; background:rgba(255,255,255,.12); border-radius:10px; padding:8px 12px; }
+.timer-chip b { font-variant-numeric:tabular-nums; }
+.lbx { flex:1; display:flex; flex-direction:column; align-items:center; padding:30px 60px 26px; gap:18px; overflow:hidden; }
+.lbx-top { width:100%; max-width:820px; display:flex; align-items:center; gap:16px; }
+.lbx-titles { flex:1; }
+.lbx-game { font-size:24px; font-weight:800; }
+.lbx-case { font-size:14px; color:rgba(255,255,255,.7); }
+.lbx-back { background:rgba(255,255,255,.12); color:#fff; border:1.5px solid rgba(255,255,255,.3); border-radius:12px; padding:13px 24px; font-size:17px; font-weight:700; cursor:pointer; }
+.lbx-card { width:100%; max-width:820px; flex:1; min-height:0; background:#fff; color:var(--txt); border-radius:20px; box-shadow:0 24px 60px rgba(0,0,0,.45); display:flex; flex-direction:column; overflow:hidden; }
+.lbx-h { display:flex; align-items:center; gap:10px; font-size:24px; font-weight:800; padding:20px 26px 14px; color:#0A2550; }
+.lbx-h .ic { color:#F2B705; width:28px; height:28px; }
+.lbx-card .lb-tbl { flex:1; overflow-y:auto; box-shadow:none; border-radius:0; }
+.lbx-card .lb-row { grid-template-columns:60px 1fr 110px 110px; padding:13px 26px; }
+.lbx-card .lb-row.lb-hdr { font-size:12.5px; }
+.lbx-card .lb-name { font-size:18px; font-weight:700; }
+.lbx-card .lb-time { font-size:16px; }
+.lbx-card .lb-score { font-size:19px; }
+.lbx-card .lb-rank { font-size:17px; }
+.lbx-card .medal { width:32px; height:32px; font-size:15px; }
+.lbx-card .lb-empty { font-size:18px; padding:60px 20px; }
+.lbx-clear { background:none; border:1.5px solid rgba(255,255,255,.3); color:rgba(255,255,255,.75); border-radius:10px; padding:10px 20px; font-size:14px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:7px; }
+.kb-go { color:#0A2550; }
+
 /* ============================================================  SCREEN SCALING */
 #app { position:absolute; top:0; left:0; width:1280px; height:800px; --aw:1280px; --ah:800px; transform-origin:0 0; overflow:hidden; }
 
@@ -557,8 +586,9 @@ button { font-family:inherit; }
 <div id="app">
 
 <!-- ============================================================  START / COVER -->
-<div id="sc-start" class="screen active" onclick="startGame()">
+<div id="sc-start" class="screen active" onclick="goToNameScreen()">
   <div class="cv">
+    <button class="cv-lb" onclick="event.stopPropagation(); goLB('start')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Leaderboard</button>
     <div class="cv-left">
       <div class="cv-brand"><div class="sap-logo" style="height:46px"></div><span>Discover SAP</span></div>
       <div class="cv-eyebrow">Case File #001 &nbsp;·&nbsp; Detective Logic Puzzle</div>
@@ -671,6 +701,7 @@ button { font-family:inherit; }
         <span id="selectModeTxt">Select a cell to place</span>
         <button class="mmb-cancel" onclick="cancelSelection()" title="Cancel selection"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
       </div>
+        <div class="timer-chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg> <b id="timerEl">0:00</b></div>
         <div class="accuse-dots" id="accuseDots"></div>
         <div class="accuse-hint" id="accuseHint">Place all 4 figures first</div>
         <button class="accuse-btn" id="accuseBtn" disabled onclick="submitSolution()">Accuse &nbsp;→</button>
@@ -688,10 +719,14 @@ button { font-family:inherit; }
       <div class="el-icon"  id="endIcon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></div>
       <div class="el-title" id="endTitle">Case Solved!</div>
       <div class="el-sub"   id="endSub">Excellent detective work.</div>
+      <div class="score-box">
+        <div class="score-lbl">Final Score</div>
+        <div class="score-val" id="endScore">—</div>
+      </div>
       <div class="el-stats" id="endStats"></div>
       <div class="el-btns">
-        <button class="el-btn" onclick="goHome()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg> Back to Start</button>
-        <button class="el-btn primary" onclick="startGame()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Play Again</button>
+        <button class="el-btn" onclick="goLB('end')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Leaderboard</button>
+        <button class="el-btn primary" onclick="goToNameScreen()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg> Play Again</button>
       </div>
     </div>
     <div class="er">
@@ -709,6 +744,23 @@ button { font-family:inherit; }
         "I was just checking the cable connections," Ebru insisted. But the logs told a different story.
       </div>
     </div>
+  </div>
+</div>
+
+
+<!-- ============================================================  LEADERBOARD -->
+<div id="sc-lb" class="screen">
+  <div class="lbx">
+    <div class="lbx-top">
+      <div class="sap-logo" style="height:44px"></div>
+      <div class="lbx-titles"><div class="lbx-game">Solve the Mystery</div><div class="lbx-case">Case: Showroom Disaster</div></div>
+      <button class="lbx-back" onclick="lbBack()">← Back</button>
+    </div>
+    <div class="lbx-card">
+      <div class="lbx-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> Hall of Detectives</div>
+      <div class="lb-tbl" id="lbTable"></div>
+    </div>
+    <button class="lbx-clear" onclick="openPwModal()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Clear Leaderboard</button>
   </div>
 </div>
 
@@ -793,6 +845,41 @@ button { font-family:inherit; }
 </div>
 
 
+
+<!-- ============================================================  NAME ENTRY -->
+<div id="sc-name" class="screen">
+  <div class="ns-wrap">
+    <div class="ns-top">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:clamp(10px,calc(var(--ah) * 0.02),20px)">
+        <div class="sap-logo" style="height:40px"></div>
+        <span style="color:rgba(255,255,255,.65);font-size:clamp(13px,calc(var(--aw) * 0.014),17px)">Solve the Mystery</span>
+        <button onclick="goHome()" style="margin-left:auto;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.25);border-radius:7px;color:#fff;font-weight:600;font-size:clamp(12px,calc(var(--aw) * 0.012),15px);padding:7px 16px;cursor:pointer">← Back</button>
+      </div>
+      <div class="ns-title">Who Are You, Detective?</div>
+      <div class="ns-sub">Enter a unique name to join the investigation &amp; appear on the leaderboard</div>
+    </div>
+    <div class="ns-display" id="nsDisplay">
+      <span id="nsText"></span><span class="ns-cursor" id="nsCursor">|</span>
+    </div>
+    <div class="ns-error" id="nsError"></div>
+    <div class="ns-keyboard" id="nsKeyboard"></div>
+  </div>
+</div>
+
+<!-- ============================================================  PW MODAL -->
+<div id="pwModal" class="pw-overlay" style="display:none">
+  <div class="pw-box">
+    <div class="pw-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Admin Access</div>
+    <div class="pw-sub">Password required to clear the leaderboard</div>
+    <input id="pwInput" class="pw-input" type="password" placeholder="Tap the keys below…" autocomplete="off" readonly inputmode="none">
+    <div class="pw-err" id="pwErr"></div>
+    <div class="pw-kb" id="pwKeyboard"></div>
+    <div class="pw-btns">
+      <button class="pw-btn" onclick="closePwModal()">Cancel</button>
+      <button class="pw-btn pw-btn-ok" onclick="submitPw()">Confirm</button>
+    </div>
+  </div>
+</div>
 
 <!-- ============================================================  RESTART CONFIRM -->
 <div id="rsModal" class="pw-overlay" style="display:none">
@@ -1382,7 +1469,7 @@ function closeTutorial() {
 /* ================================================================
    SCREENS
    ================================================================ */
-const SCREENS = ['sc-start','sc-game','sc-end'];
+const SCREENS = ['sc-start','sc-name','sc-game','sc-end','sc-lb'];
 function show(id) {
   SCREENS.forEach(s => { const el=$(s); if(el){ el.classList.remove('active'); el.style.display=''; } });
   const target=$(id);
@@ -1413,7 +1500,7 @@ function _startGame_unused() {
 function startTimer() {
   if (G.running) return;
   G.running = true;
-  // no visible timer in anonymous mode
+  G.tid = setInterval(() => { G.tick++; $('timerEl').textContent = fmt(G.tick); }, 1000);
 }
 function stopTimer() { clearInterval(G.tid); G.tid=null; G.running=false; }
 
@@ -1869,9 +1956,9 @@ function submitSolution() {
   }
 
   if (!failMsg) {
-    stopTimer(); G.done=true; showEndScreen();
+    stopTimer(); G.done=true; saveScore(); showEndScreen();
   } else {
-    G.wrong++;
+    G.wrong++; G.tick+=5; $('timerEl').textContent=fmt(G.tick);
     const ge=$('gameGrid');
     ge.classList.remove('shaking'); void ge.offsetWidth;
     ge.classList.add('shaking');
@@ -1903,8 +1990,10 @@ function showEndScreen() {
   const s = calcScore();
   $('endIcon').innerHTML    = ic('checkcircle');
   $('endTitle').textContent = 'Case Solved!';
-  $('endSub').textContent   = 'Excellent detective work!';
+  $('endSub').textContent   = `Well done, Detective ${G.name}!`;
+  $('endScore').textContent = calcScore();
   $('endStats').innerHTML = `
+    <div class="el-stat"><span>${ic('clock')}</span><span class="el-stat-lbl">Time</span><span class="el-stat-val">${fmt(G.tick)}</span></div>
     <div class="el-stat"><span>${ic('pencil')}</span><span class="el-stat-lbl">Notes placed</span><span class="el-stat-val">${Object.values(G.marks).reduce((s,m)=>s+m.size,0)}</span></div>
     <div class="el-stat"><span>${ic('xcircle')}</span><span class="el-stat-lbl">Wrong attempts</span><span class="el-stat-val">${G.wrong}</span></div>`;
 
@@ -1952,13 +2041,205 @@ function _unused_confirm() {
    ================================================================ */
 // Physical keyboard on name screen handled in keydown listener below
 
+/* ================================================================
+   LEADERBOARD
+   ================================================================ */
+const LB_KEY = 'murdoku_lb_v2';
+
+function getLeaderboard() {
+  try { return JSON.parse(localStorage.getItem(LB_KEY)) || []; }
+  catch(e) { return []; }
+}
+
+function saveScore() {
+  try {
+    const lb = JSON.parse(localStorage.getItem(LB_KEY)||'[]');
+    lb.push({ name:G.name, time:G.tick, score:calcScore(), date:new Date().toLocaleDateString() });
+    lb.sort((a,b)=>b.score-a.score); lb.splice(30);
+    localStorage.setItem(LB_KEY,JSON.stringify(lb));
+  } catch(e){}
+}
+
+function renderLB() {
+  const tbl=$('lbTable'); let lb=[];
+  try { lb=JSON.parse(localStorage.getItem(LB_KEY)||'[]'); } catch(e){}
+  const myScore = G.done ? calcScore() : -1;
+  const medal = i => i<3 ? `<span class="medal" style="background:${['#F2B705','#A7B1BC','#C07A3E'][i]}">${i+1}</span>` : i+1;
+  if (!lb.length) { tbl.innerHTML='<div class="lb-empty">No scores yet — be the first detective!</div>'; return; }
+  tbl.innerHTML =
+    `<div class="lb-row lb-hdr"><div>#</div><div>Detective</div><div>Time</div><div>Score</div></div>` +
+    lb.map((e,i) => `
+      <div class="lb-row${e.name===G.name&&e.score===myScore?' lb-me':''}">
+        <div class="lb-rank">${medal(i)}</div>
+        <div class="lb-name">${esc(e.name)}</div>
+        <div class="lb-time">${fmt(e.time)}</div>
+        <div class="lb-score">${e.score}</div>
+      </div>`).join('');
+}
+
+function goLB(from) { G.prevScreen = from; renderLB(); show('sc-lb'); }
+function lbBack() { if (G.prevScreen === 'end') show('sc-end'); else show('sc-start'); }
+
+/* ============================================================
+   NAME SCREEN + VIRTUAL KEYBOARD
+   ============================================================ */
+let nameBuffer = '';
+
+function goToNameScreen() {
+  nameBuffer = '';
+  // Explicitly hide all screens, show name screen
+  document.querySelectorAll('.screen').forEach(el => {
+    el.classList.remove('active');
+    el.style.display = 'none';
+  });
+  const ns = document.getElementById('sc-name');
+  ns.style.display = 'flex';
+  ns.classList.add('active');
+  // Safe DOM updates
+  const nt = document.getElementById('nsText');
+  if (nt) nt.textContent = '';
+  const ne = document.getElementById('nsError');
+  if (ne) ne.textContent = '';
+  setTimeout(initKeyboard, 80);
+}
+
+function initKeyboard() {
+  const rows = [
+    ['Q','W','E','R','T','Y','U','I','O','P'],
+    ['A','S','D','F','G','H','J','K','L'],
+    ['Z','X','C','V','B','N','M','⌫']
+  ];
+  const kb = $('nsKeyboard'); kb.innerHTML='';
+  rows.forEach(row => {
+    const r = document.createElement('div'); r.className='kb-row';
+    row.forEach(k => {
+      const b = document.createElement('button');
+      b.className = 'kb-key' + (k==='⌫'?' kb-back':'');
+      if (k==='⌫') b.innerHTML = ic('backspace'); else b.textContent = k;
+      b.addEventListener('pointerdown', e=>{ e.preventDefault(); handleKey(k); });
+      r.appendChild(b);
+    });
+    kb.appendChild(r);
+  });
+  // Space + Go row
+  const last = document.createElement('div'); last.className='kb-row';
+  const sp = document.createElement('button');
+  sp.className='kb-key kb-space'; sp.textContent='SPACE';
+  sp.addEventListener('pointerdown', e=>{ e.preventDefault(); handleKey(' '); });
+  last.appendChild(sp);
+  const go = document.createElement('button');
+  go.className='kb-key kb-go'; go.textContent='Confirm Name →';
+  go.addEventListener('pointerdown', e=>{ e.preventDefault(); confirmName(); });
+  last.appendChild(go);
+  kb.appendChild(last);
+}
+
+function handleKey(k) {
+  if (k==='⌫') { nameBuffer=nameBuffer.slice(0,-1); }
+  else if (k===' ') { if(nameBuffer.length<22) nameBuffer+=' '; }
+  else { if(nameBuffer.length<22) nameBuffer+=k; }
+  updateNameDisplay();
+}
+
+function updateNameDisplay() {
+  $('nsText').textContent = nameBuffer;
+  $('nsError').textContent = '';
+}
+
+function confirmName() {
+  try {
+    const name = nameBuffer.trim();
+    if (!name) { $('nsError').innerHTML=ic('alert')+' Please enter your name first.'; return; }
+    const lb = getLeaderboard();
+    if (lb.some(e=>e.name.toLowerCase()===name.toLowerCase())) {
+      $('nsError').textContent=`"${name}" is already taken — choose a different name.`;
+      return;
+    }
+    G.name = name;
+    _launchGame();
+  } catch(err) {
+    $('nsError').textContent = 'Error: ' + err.message;
+  }
+}
+
+// Physical keyboard support on name screen
+document.addEventListener('keydown', e => {
+  if (!$('sc-name').classList.contains('active')) return;
+  if (e.key==='Backspace') handleKey('⌫');
+  else if (e.key==='Enter') confirmName();
+  else if (e.key===' ') { e.preventDefault(); handleKey(' '); }
+  else if (/^[a-zA-Z0-9]$/.test(e.key)) handleKey(e.key.toUpperCase());
+});
+
+/* ============================================================
+   LEADERBOARD PASSWORD PROTECTION
+   ============================================================ */
+const LB_PW = 'DISCOVER2026';
+
+function pwIsOpen() { return $('pwModal').style.display === 'flex'; }
+function buildPwKeyboard() {
+  const rows = [
+    ['1','2','3','4','5','6','7','8','9','0'],
+    ['Q','W','E','R','T','Y','U','I','O','P'],
+    ['A','S','D','F','G','H','J','K','L'],
+    ['Z','X','C','V','B','N','M','⌫']
+  ];
+  const kb = $('pwKeyboard'); kb.innerHTML = '';
+  rows.forEach(row => {
+    const r = document.createElement('div'); r.className = 'pw-kb-row';
+    row.forEach(k => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pw-key' + (k==='⌫' ? ' pw-key-back' : '');
+      if (k==='⌫') b.innerHTML = ic('backspace'); else b.textContent = k;
+      b.addEventListener('pointerdown', e => { e.preventDefault(); pwKey(k); });
+      r.appendChild(b);
+    });
+    kb.appendChild(r);
+  });
+}
+function pwKey(k) {
+  const inp = $('pwInput');
+  if (k==='⌫') inp.value = inp.value.slice(0,-1);
+  else if (inp.value.length < 24) inp.value += k;
+  $('pwErr').textContent = '';
+}
+function openPwModal() {
+  $('pwInput').value=''; $('pwErr').textContent='';
+  buildPwKeyboard();
+  $('pwModal').style.display='flex';
+}
+function closePwModal() { $('pwModal').style.display='none'; }
+// physical keyboard still works while the password box is open
+document.addEventListener('keydown', e => {
+  if (!pwIsOpen()) return;
+  if (e.key==='Enter') { e.preventDefault(); submitPw(); }
+  else if (e.key==='Escape') closePwModal();
+  else if (e.key==='Backspace') { e.preventDefault(); pwKey('⌫'); }
+  else if (/^[a-zA-Z0-9]$/.test(e.key)) pwKey(e.key.toUpperCase());
+});
+function submitPw() {
+  if ($('pwInput').value.toUpperCase()===LB_PW) {
+    localStorage.removeItem(LB_KEY);
+    closePwModal();
+    renderLB();
+    showToast(ic('checkcircle')+' Leaderboard cleared');
+  } else {
+    $('pwErr').textContent='Wrong password.';
+    $('pwInput').value='';
+  }
+}
+
 /* ============================================================
    COVER SCREEN
    ============================================================ */
 document.querySelectorAll('[data-av]').forEach(el => { el.innerHTML = AV[el.dataset.av]; });
 
 function _launchGame() {
+  const nm = G.name || 'Detective';
   G = freshState();
+  G.name = nm;
+  $('timerEl').textContent = '0:00';
   closePicker(); hideIdle();
   renderClues();
   renderBench();
@@ -1971,7 +2252,7 @@ function _launchGame() {
 }
 
 function goHome() {
-  closeRestart(); closePicker(); closeHelp(); hideIdle();
+  closeRestart(); closePicker(); closeHelp(); hideIdle(); closePwModal();
   $('tut-overlay').classList.add('hidden');
   stopTimer();
   G = freshState();
